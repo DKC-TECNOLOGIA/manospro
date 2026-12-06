@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { LocaleProvider } from "@/features/i18n/LocaleContext";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { AuthProvider } from "@/features/auth/AuthProvider";
+import { PwaProvider } from "@/features/pwa/PwaContext";
+import { PwaRuntimeUI } from "@/features/pwa/PwaRuntimeUI";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -20,16 +22,40 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#24272B",
+  colorScheme: "light",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
+  applicationName: "ManosPro",
   title: {
     default: "ManosPro — Profesionales cerca de vos | Argentina y Brasil",
     template: "%s | ManosPro",
   },
   description:
     "Conectamos clientes con profesionales autónomos verificados en Argentina y Brasil. Buscá por oficio, compará servicios, conversá y solicitá presupuestos en ARS o BRL.",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "ManosPro",
+    statusBarStyle: "black-translucent",
+  },
+  formatDetection: {
+    telephone: false,
+  },
   icons: {
-    icon: "/manospro-logo.png",
-    apple: "/manospro-logo.png",
+    // Ícone temporário: usa o logo (1024x1024, já publicado no repo) até os
+    // ícones dedicados em /icons/* serem enviados ao GitHub.
+    icon: [
+      { url: "/manospro-logo.png", sizes: "1024x1024", type: "image/png" },
+    ],
+    apple: [
+      { url: "/manospro-logo.png", sizes: "1024x1024", type: "image/png" },
+    ],
   },
 };
 
@@ -52,11 +78,14 @@ export default function RootLayout({
         </a>
         <AuthProvider>
           <LocaleProvider>
-            <SiteHeader />
-            <main id="main-content" className="flex-1">
-              {children}
-            </main>
-            <SiteFooter />
+            <PwaProvider>
+              <SiteHeader />
+              <PwaRuntimeUI />
+              <main id="main-content" className="flex-1">
+                {children}
+              </main>
+              <SiteFooter />
+            </PwaProvider>
           </LocaleProvider>
         </AuthProvider>
       </body>

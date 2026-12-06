@@ -20,6 +20,7 @@ import { useLocale } from "@/features/i18n/LocaleContext";
 import { CITY_ZONES } from "@/features/i18n/regions";
 import { useAuth } from "@/features/auth/AuthProvider";
 import { AccountMenu } from "@/features/auth/components/AccountMenu";
+import { PwaInstallActionButton } from "@/features/pwa/PwaRuntimeUI";
 import { ManosProLogo } from "@/components/ui/ManosProLogo";
 import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import { NotificationsBell } from "@/features/messaging/components/NotificationsBell";
@@ -727,6 +728,10 @@ export function SiteHeader() {
 
             {/* CTA Profissional fixo no rodapé do drawer */}
             <div className="border-t border-[#343940] bg-[#1B1E22] p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+              <PwaInstallActionButton
+                variant="mobile-menu"
+                onAfterClick={closeMobileMenu}
+              />
               <Link
                 href="/cadastro?role=professional"
                 onClick={closeMobileMenu}
