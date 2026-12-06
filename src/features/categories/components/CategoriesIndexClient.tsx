@@ -118,7 +118,7 @@ export function CategoriesIndexClient({
             return (
               <article
                 key={category.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#DFD8CC] bg-white p-6 shadow-2xs transition-colors hover:border-[#C5BBAE]"
+                className="flex flex-col justify-between rounded-2xl border border-[#DFD8CC] bg-white p-6 shadow-2xs transition-all hover:border-[#C5BBAE] hover:shadow-[0_8px_20px_rgba(27,30,34,0.07)]"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">

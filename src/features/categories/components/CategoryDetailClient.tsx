@@ -268,7 +268,7 @@ export function CategoryDetailClient({
                   setSelectedCountry(opt.value);
                   setPage(1);
                 }}
-                className={`cursor-pointer rounded-lg px-3 py-1 text-xs font-bold transition-colors ${
+                className={`min-h-8 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                   selectedCountry === opt.value
                     ? "bg-[#24272B] text-[#F7F4EE]"
                     : "text-[#565C64] hover:text-[#24272B]"
@@ -285,8 +285,22 @@ export function CategoryDetailClient({
             {[1, 2, 3].map((item) => (
               <div
                 key={item}
-                className="h-72 animate-pulse rounded-2xl border border-[#DFD8CC] bg-white"
-              />
+                aria-hidden="true"
+                className="rounded-2xl border border-[#DFD8CC] bg-white p-5"
+              >
+                <div className="flex items-start gap-3.5">
+                  <div className="h-12 w-12 shrink-0 animate-pulse rounded-xl bg-[#EAE4DA]" />
+                  <div className="flex-1 space-y-2">
+                    <div className="h-3.5 w-3/4 animate-pulse rounded bg-[#E4DDD2]" />
+                    <div className="h-3.5 w-1/2 animate-pulse rounded bg-[#EFEAE1]" />
+                  </div>
+                </div>
+                <div className="mt-4 space-y-2">
+                  <div className="h-3.5 w-full animate-pulse rounded bg-[#EFEAE1]" />
+                  <div className="h-3.5 w-2/3 animate-pulse rounded bg-[#EFEAE1]" />
+                </div>
+                <div className="mt-5 h-10 animate-pulse rounded-xl bg-[#EAE4DA]" />
+              </div>
             ))}
           </div>
         ) : prosStatus === "unconfigured" ? (
@@ -367,8 +381,8 @@ export function CategoryDetailClient({
             </div>
 
             {result.totalPages > 1 && (
-              <div className="mt-8 flex items-center justify-between rounded-2xl border border-[#DFD8CC] bg-white px-5 py-3.5">
-                <span className="text-xs font-semibold text-[#565C64] tabular-nums">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DFD8CC] bg-white px-4 py-3.5 sm:px-5">
+                <span className="shrink-0 text-xs font-semibold text-[#565C64] tabular-nums">
                   Página {result.page} de {result.totalPages}
                 </span>
                 <div className="flex items-center gap-2">

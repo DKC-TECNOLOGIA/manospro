@@ -57,7 +57,7 @@ export function ProfessionalCard({ professional }: ProfessionalCardProps) {
   );
 
   return (
-    <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DFD8CC] bg-white shadow-[0_1px_2px_rgba(27,30,34,0.04)] transition-all duration-150 hover:border-[#C5BBAE] hover:shadow-[0_8px_24px_rgba(27,30,34,0.08)]">
+    <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DFD8CC] bg-white shadow-[0_1px_2px_rgba(27,30,34,0.04)] transition-all duration-150 hover:border-[#C5BBAE] hover:shadow-[0_8px_24px_rgba(27,30,34,0.08)] focus-within:border-[#F28C28]">
       {/* Corpo principal */}
       <div className="p-5">
         {/* Selo de confiança + Categoria/País */}
@@ -91,7 +91,7 @@ export function ProfessionalCard({ professional }: ProfessionalCardProps) {
             <h3 className="mt-0.5 truncate text-base font-extrabold text-[#24272B] transition-colors group-hover:text-[#A65206]">
               <Link
                 href={`/profissionais/${professional.slug}`}
-                className="focus-visible:outline-none focus-visible:underline"
+                className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28] focus-visible:underline"
               >
                 {professional.fullName}
               </Link>

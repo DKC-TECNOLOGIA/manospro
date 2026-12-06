@@ -583,7 +583,7 @@ export function DirectoryClient({
                   sortBy: e.target.value as "recent" | "experience" | "rating",
                 })
               }
-              className="h-10 rounded-xl border border-[#CFC6B8] bg-white px-3 text-xs font-bold text-[#24272B] focus:border-[#F28C28] focus:outline-none"
+              className="h-10 rounded-xl border border-[#CFC6B8] bg-white px-3 text-xs font-bold text-[#24272B] focus:border-[#F28C28] focus:outline-none focus:ring-2 focus:ring-[#F28C28]/25"
             >
               <option value="recent">
                 {dictionary.directoryPage.sortRelevance}
@@ -680,8 +680,22 @@ export function DirectoryClient({
               {[1, 2, 3, 4].map((item) => (
                 <div
                   key={item}
-                  className="h-72 animate-pulse rounded-2xl border border-[#DFD8CC] bg-white"
-                />
+                  aria-hidden="true"
+                  className="rounded-2xl border border-[#DFD8CC] bg-white p-5"
+                >
+                  <div className="flex items-start gap-3.5">
+                    <div className="h-12 w-12 shrink-0 animate-pulse rounded-xl bg-[#EAE4DA]" />
+                    <div className="flex-1 space-y-2">
+                      <div className="h-3.5 w-3/4 animate-pulse rounded bg-[#E4DDD2]" />
+                      <div className="h-3.5 w-1/2 animate-pulse rounded bg-[#EFEAE1]" />
+                    </div>
+                  </div>
+                  <div className="mt-4 space-y-2">
+                    <div className="h-3.5 w-full animate-pulse rounded bg-[#EFEAE1]" />
+                    <div className="h-3.5 w-2/3 animate-pulse rounded bg-[#EFEAE1]" />
+                  </div>
+                  <div className="mt-5 h-10 animate-pulse rounded-xl bg-[#EAE4DA]" />
+                </div>
               ))}
             </div>
           ) : status === "unconfigured" ? (
@@ -760,8 +774,8 @@ export function DirectoryClient({
               </div>
 
               {result.totalPages > 1 && (
-                <div className="mt-8 flex items-center justify-between rounded-2xl border border-[#DFD8CC] bg-white px-5 py-3.5">
-                  <span className="text-xs font-semibold text-[#565C64] tabular-nums">
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DFD8CC] bg-white px-4 py-3.5 sm:px-5">
+                  <span className="shrink-0 text-xs font-semibold text-[#565C64] tabular-nums">
                     Página {result.page} de {result.totalPages}
                   </span>
                   <div className="flex items-center gap-2">

@@ -55,6 +55,18 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Hierarquia tipográfica: títulos sem órfãos no fim da linha e parágrafos
+   com quebra mais equilibrada. Não altera cores nem tamanhos. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

@@ -69,7 +69,7 @@ export function SiteFooter() {
                 <li key={category.id}>
                   <Link
                     href={`/categorias/${category.slug}`}
-                    className="transition-colors hover:text-[#F28C28]"
+                    className="rounded-md transition-colors hover:text-[#F28C28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28]"
                   >
                     {tText(category.name)}
                   </Link>
@@ -78,7 +78,7 @@ export function SiteFooter() {
             </ul>
             <Link
               href="/categorias"
-              className="mt-3.5 inline-block text-xs font-bold text-[#F28C28] hover:underline"
+              className="mt-3.5 inline-block rounded-md text-xs font-bold text-[#F28C28] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28]"
             >
               {isPortuguese
                 ? "Explorar índice de categorias"
@@ -93,25 +93,25 @@ export function SiteFooter() {
             </h2>
             <ul className="mt-3.5 space-y-2.5 text-sm text-[#C4BEB4]">
               <li>
-                <Link href="/profissionais" className="transition-colors hover:text-[#F28C28]">
+                <Link href="/profissionais" className="rounded-md transition-colors hover:text-[#F28C28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28]">
                   {dictionary.nav.findProfessional}
                 </Link>
               </li>
               <li>
                 <Link
                   href="/cadastro?role=professional"
-                  className="transition-colors hover:text-[#F28C28]"
+                  className="rounded-md transition-colors hover:text-[#F28C28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28]"
                 >
                   {dictionary.nav.registerAsPro}
                 </Link>
               </li>
               <li>
-                <Link href="/#como-funciona" className="transition-colors hover:text-[#F28C28]">
+                <Link href="/#como-funciona" className="rounded-md transition-colors hover:text-[#F28C28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28]">
                   {dictionary.nav.howItWorks}
                 </Link>
               </li>
               <li>
-                <Link href="/entrar" className="transition-colors hover:text-[#F28C28]">
+                <Link href="/entrar" className="rounded-md transition-colors hover:text-[#F28C28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28]">
                   {dictionary.nav.login}
                 </Link>
               </li>

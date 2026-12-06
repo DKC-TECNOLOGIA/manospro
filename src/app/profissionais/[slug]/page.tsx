@@ -578,7 +578,7 @@ function ProfessionalProfileContent({
                           <button
                             type="button"
                             onClick={() => openContactForService(srv.title)}
-                            className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[#DF7B18]/45 bg-[#FEF3E7] px-2.5 text-xs font-bold text-[#9A4E06] transition-colors hover:bg-[#F28C28] hover:text-[#1B1E22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28]"
+                            className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg border border-[#DF7B18]/45 bg-[#FEF3E7] px-2.5 text-xs font-bold text-[#9A4E06] transition-colors hover:bg-[#F28C28] hover:text-[#1B1E22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28]"
                           >
                             {professional.acceptsQuoteRequests
                               ? isPortuguese
@@ -916,7 +916,7 @@ function ProfessionalProfileContent({
                         ? "Assunto ou serviço desejado"
                         : "Asunto o servicio requerido"
                     }
-                    className="h-9 w-full rounded-lg border border-[#CFC6B8] bg-white px-2.5 text-xs text-[#24272B] focus:border-[#F28C28] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#CFC6B8] bg-white px-2.5 text-xs text-[#24272B] focus:border-[#F28C28] focus:outline-none focus:ring-2 focus:ring-[#F28C28]/25"
                     required
                   />
                 </div>
@@ -937,7 +937,7 @@ function ProfessionalProfileContent({
                         ? "Descreva o que você precisa, seu bairro e disponibilidade..."
                         : "Describí qué necesitás, tu barrio y disponibilidad..."
                     }
-                    className="w-full rounded-lg border border-[#CFC6B8] bg-white p-2.5 text-xs text-[#24272B] focus:border-[#F28C28] focus:outline-none"
+                    className="w-full rounded-lg border border-[#CFC6B8] bg-white p-2.5 text-xs text-[#24272B] focus:border-[#F28C28] focus:outline-none focus:ring-2 focus:ring-[#F28C28]/25"
                     required
                   />
                 </div>

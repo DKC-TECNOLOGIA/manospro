@@ -348,12 +348,17 @@ export function HomeClient({
                     aria-label={`${isPortuguese ? "Mostrar destaque" : "Mostrar anuncio"} ${index + 1}: ${slide.title}`}
                     aria-pressed={activeBanner === index}
                     onClick={() => setActiveBanner(index)}
-                    className={`h-2 cursor-pointer rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28] ${
-                      activeBanner === index
-                        ? "w-7 bg-[#F28C28]"
-                        : "w-2.5 bg-[#777C83] hover:bg-[#CFCAC0]"
-                    }`}
-                  />
+                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`h-2 rounded-full transition-all ${
+                        activeBanner === index
+                          ? "w-7 bg-[#F28C28]"
+                          : "w-2.5 bg-[#777C83] hover:bg-[#CFCAC0]"
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
 
@@ -586,8 +591,9 @@ export function HomeClient({
           </div>
         </div>
 
-        {/* Rail compacto de ícones (acesso instantâneo em mobile/tablet) */}
-        <div className="no-scrollbar mt-6 flex gap-2.5 overflow-x-auto pb-1 lg:hidden">
+        {/* Rail compacto de ícones (acesso instantâneo em tablet). No mobile
+            (< sm) só o carrossel abaixo aparece, para não duplicar a navegação. */}
+        <div className="no-scrollbar mt-6 hidden gap-2.5 overflow-x-auto pb-1 sm:flex lg:hidden">
           {categories.map((category) => (
             <Link
               key={`rail-${category.id}`}
@@ -666,7 +672,7 @@ export function HomeClient({
                 type="button"
                 aria-pressed={!showAllCountriesInFeatured}
                 onClick={() => setShowAllCountriesInFeatured(false)}
-                className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                className={`min-h-9 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                   !showAllCountriesInFeatured
                     ? "bg-[#24272B] text-[#F7F4EE]"
                     : "text-[#565C64] hover:text-[#24272B]"
@@ -678,7 +684,7 @@ export function HomeClient({
                 type="button"
                 aria-pressed={showAllCountriesInFeatured}
                 onClick={() => setShowAllCountriesInFeatured(true)}
-                className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                className={`min-h-9 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                   showAllCountriesInFeatured
                     ? "bg-[#24272B] text-[#F7F4EE]"
                     : "text-[#565C64] hover:text-[#24272B]"
@@ -702,8 +708,22 @@ export function HomeClient({
               {[1, 2, 3].map((item) => (
                 <div
                   key={item}
-                  className="h-72 animate-pulse rounded-2xl border border-[#DFD8CC] bg-white p-5"
-                />
+                  aria-hidden="true"
+                  className="rounded-2xl border border-[#DFD8CC] bg-white p-5"
+                >
+                  <div className="flex items-start gap-3.5">
+                    <div className="h-12 w-12 shrink-0 animate-pulse rounded-xl bg-[#EAE4DA]" />
+                    <div className="flex-1 space-y-2">
+                      <div className="h-3.5 w-3/4 animate-pulse rounded bg-[#E4DDD2]" />
+                      <div className="h-3.5 w-1/2 animate-pulse rounded bg-[#EFEAE1]" />
+                    </div>
+                  </div>
+                  <div className="mt-4 space-y-2">
+                    <div className="h-3.5 w-full animate-pulse rounded bg-[#EFEAE1]" />
+                    <div className="h-3.5 w-2/3 animate-pulse rounded bg-[#EFEAE1]" />
+                  </div>
+                  <div className="mt-5 h-10 animate-pulse rounded-xl bg-[#EAE4DA]" />
+                </div>
               ))}
             </div>
           ) : prosStatus === "unconfigured" ? (
@@ -836,7 +856,7 @@ export function HomeClient({
           ].map((item) => (
             <li
               key={item.step}
-              className="rounded-2xl border border-[#DFD8CC] bg-white p-6"
+              className="rounded-2xl border border-[#DFD8CC] bg-white p-6 transition-shadow hover:shadow-[0_8px_20px_rgba(27,30,34,0.07)]"
             >
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#FEF3E7] font-mono text-sm font-bold text-[#9A4E06]">
                 {item.step}

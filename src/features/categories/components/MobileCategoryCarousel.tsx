@@ -113,12 +113,17 @@ export function MobileCategoryCarousel({
               onClick={() => moveTo(index)}
               aria-label={`Ver ${tText(category.name)}`}
               aria-current={index === activeIndex ? "true" : undefined}
-              className={`h-2 rounded-full transition-[width,background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28] ${
-                index === activeIndex
-                  ? "w-6 bg-[#F28C28]"
-                  : "w-2 bg-[#B9B4AA] hover:bg-[#777D80]"
-              }`}
-            />
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C28]"
+            >
+              <span
+                aria-hidden="true"
+                className={`h-2 rounded-full transition-[width,background-color] ${
+                  index === activeIndex
+                    ? "w-6 bg-[#F28C28]"
+                    : "w-2 bg-[#B9B4AA] hover:bg-[#777D80]"
+                }`}
+              />
+            </button>
           ))}
         </div>
         <div className="flex items-center gap-2">
