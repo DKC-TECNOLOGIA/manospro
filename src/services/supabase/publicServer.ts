@@ -1,5 +1,9 @@
 import { cache } from "react";
 import { createClient } from "@supabase/supabase-js";
+import {
+  findCategorySlugsForSearchTerm,
+  findUserIdsBySecondarySpecialty,
+} from "./searchMatching";
 import type {
   CategorySlug,
   CountryCode,
@@ -297,10 +301,16 @@ export async function searchPublicProfessionalsServer(
   try {
     const searchTerm = (filters.query ?? "").trim();
     let matchedUserIdsFromNameOrService: string[] = [];
+    let matchedCategorySlugs: string[] = [];
 
     if (searchTerm.length > 0) {
       const safePattern = `%${searchTerm.replace(/[%_,()]/g, "")}%`;
-      const [nameMatchesRes, serviceMatchesRes] = await Promise.all([
+      const [
+        nameMatchesRes,
+        serviceMatchesRes,
+        secondaryMatchesRes,
+        categoriesOutcome,
+      ] = await Promise.all([
         supabase
           .from("profiles")
           .select("id")
@@ -312,9 +322,28 @@ export async function searchPublicProfessionalsServer(
           .select("professional_id")
           .or(`title.ilike.${safePattern},description.ilike.${safePattern}`)
           .limit(200),
+        // `secondary_specialties` es un array (`text[]`): PostgREST no ofrece
+        // `ilike` sobre arrays, por eso se filtra en JS con normalización.
+        supabase
+          .from("professional_profiles")
+          .select("user_id, secondary_specialties")
+          .eq("status", "published")
+          .eq("verification_status", "verified")
+          .not("user_id", "in", `(${RETIRED_SAMPLE_USER_IDS})`)
+          .limit(200),
+        // La coincidencia por categoría es un plus: si el catálogo falla, la
+        // búsqueda sigue funcionando con nombre, servicio y especialidades.
+        fetchPublicCategoriesServer().catch(() => ({
+          status: "error" as const,
+          data: [] as ServiceCategory[],
+        })),
       ]);
 
-      if (nameMatchesRes.error || serviceMatchesRes.error) {
+      if (
+        nameMatchesRes.error ||
+        serviceMatchesRes.error ||
+        secondaryMatchesRes.error
+      ) {
         return { status: "error", data: emptyResult };
       }
 
@@ -325,7 +354,20 @@ export async function searchPublicProfessionalsServer(
       for (const row of serviceMatchesRes.data ?? []) {
         if (row.professional_id) ids.add(String(row.professional_id));
       }
+      for (const userId of findUserIdsBySecondarySpecialty(
+        searchTerm,
+        (secondaryMatchesRes.data ?? []) as {
+          user_id: string;
+          secondary_specialties: string[] | null;
+        }[]
+      )) {
+        ids.add(userId);
+      }
       matchedUserIdsFromNameOrService = Array.from(ids);
+      matchedCategorySlugs = findCategorySlugsForSearchTerm(
+        searchTerm,
+        categoriesOutcome.data
+      );
     }
 
     let queryBuilder = supabase
@@ -391,6 +433,14 @@ export async function searchPublicProfessionalsServer(
         `bio.ilike.%${cleanTerm}%`,
         `neighborhood.ilike.%${cleanTerm}%`,
       ];
+
+      // El término casó con una categoría (nombre, slug o ejemplos): incluir
+      // sus perfiles aunque la especialidad principal no contenga el término.
+      // Es lo que hace funcionar el enlace de especialidad "Electricista" del
+      // propio sitio (`/profissionais?category=electricidad-y-gas&q=Electricista`).
+      if (matchedCategorySlugs.length > 0) {
+        orClauses.push(`category_slug.in.(${matchedCategorySlugs.join(",")})`);
+      }
 
       if (matchedUserIdsFromNameOrService.length > 0) {
         orClauses.push(

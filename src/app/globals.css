@@ -30,6 +30,10 @@
 
 html {
   scroll-behavior: smooth;
+  /* O cabeçalho é fixo (sticky): sem esta folga, as âncoras (ex.: #como-funciona)
+     rolam para debaixo dele e o início da seção fica coberto. 9rem cobre a
+     altura do cabeçalho no desktop e no mobile. */
+  scroll-padding-top: 9rem;
 }
 
 @keyframes hero-banner-enter {

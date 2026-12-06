@@ -139,6 +139,7 @@ const TERMS_PT_BR: LegalDocumentData = {
       title: "9. Legislação aplicável e transparência",
       paragraphs: [
         "Estes Termos aplicam-se aos usuários no Brasil e na Argentina, respeitando as normas imperativas de proteção ao consumidor e proteção de dados vigentes em cada jurisdição.",
+        "Em caso de conflito entre estes Termos e normas imperativas da jurisdição do usuário, prevalecem as normas imperativas aplicáveis, sem prejuízo da validade das demais disposições destes Termos.",
       ],
     },
   ],
@@ -255,6 +256,7 @@ const TERMS_ES_AR: LegalDocumentData = {
       title: "9. Legislación aplicable y transparencia",
       paragraphs: [
         "Estos Términos rigen para los usuarios de Argentina y Brasil, respetando en todos los casos las normas irrenunciables de defensa del consumidor y protección de datos aplicables en cada país.",
+        "En caso de conflicto entre estos Términos y las normas irrenunciables de la jurisdicción del usuario, prevalecen las normas irrenunciables aplicables, sin afectar la validez de las demás disposiciones de estos Términos.",
       ],
     },
   ],
@@ -524,7 +526,7 @@ const COOKIES_PT_BR: LegalDocumentData = {
       ],
       bullets: [
         "Cookies estritamente necessários de sessão (Supabase Auth / SSR): utilizados exclusivamente quando você entra na sua conta para manter a autenticação ativa, renovar tokens com segurança e validar permissões nas áreas privadas (/cliente, /profissional, /conta e /admin).",
-        "Armazenamento local funcional (localStorage — chave manospro.country.v1): registra apenas o país, idioma e moeda escolhidos por você (BR · BRL ou AR · ARS) para manter a interface no formato desejado ao navegar entre páginas.",
+        "Armazenamento local funcional (localStorage — chaves manospro.country.v1 e manospro.pwa.install-dismissed.v1): registra apenas o país, idioma e moeda escolhidos por você (BR · BRL ou AR · ARS) e, caso recuse o convite de instalação do aplicativo, lembra temporariamente essa preferência para evitar avisos repetitivos.",
       ],
     },
     {
@@ -583,7 +585,7 @@ const COOKIES_ES_AR: LegalDocumentData = {
       ],
       bullets: [
         "Cookies estrictamente necesarias de sesión (Supabase Auth / SSR): se utilizan únicamente cuando iniciás sesión para mantener tu cuenta autenticada, renovar credenciales de forma segura y validar permisos en áreas privadas (/cliente, /profissional, /conta y /admin).",
-        "Almacenamiento local funcional (localStorage — clave manospro.country.v1): guarda únicamente tu preferencia de país, idioma y moneda (AR · ARS o BR · BRL) para mantener la interfaz consistente durante la navegación.",
+        "Almacenamiento local funcional (localStorage — claves manospro.country.v1 y manospro.pwa.install-dismissed.v1): guarda únicamente tu preferencia de país, idioma y moneda (AR · ARS o BR · BRL) y, si cerrás el aviso de instalación de la app, recuerda temporalmente esa elección para no mostrarlo de forma repetitiva.",
       ],
     },
     {

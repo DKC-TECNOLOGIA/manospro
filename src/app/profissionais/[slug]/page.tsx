@@ -360,7 +360,7 @@ function ProfessionalProfileContent({
         : "");
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-7 pb-28 sm:px-6 lg:px-8 lg:pt-9 lg:pb-14">
+    <div className="mx-auto max-w-7xl px-4 pt-7 pb-8 sm:px-6 lg:px-8 lg:pt-9 lg:pb-14">
       <Suspense fallback={null}>
         <QuoteActionParamSync onRequestQuote={activateQuoteFromQuery} />
       </Suspense>
@@ -1037,11 +1037,13 @@ function ProfessionalProfileContent({
         </aside>
       </div>
 
-      {/* Barra fixa inferior no Mobile para conversão rápida */}
+      {/* Barra fixa inferior no Mobile para conversão rápida.
+          `sticky` (e não `fixed`): acompanha a rolagem durante o perfil, mas
+          rola junto com o conteúdo no fim da página e nunca cobre o rodapé. */}
       {!isOwnProfile &&
         (professional.acceptsQuoteRequests ||
           professional.acceptsDirectContact) && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#DFD8CC] bg-white/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(27,30,34,0.1)] backdrop-blur-md lg:hidden">
+        <div className="sticky bottom-0 z-30 -mx-4 mt-8 border-t border-[#DFD8CC] bg-white/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(27,30,34,0.1)] backdrop-blur-md sm:-mx-6 lg:hidden">
           <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
             <div className="min-w-0">
               <span className="block text-[11px] font-medium text-[#565C64]">
